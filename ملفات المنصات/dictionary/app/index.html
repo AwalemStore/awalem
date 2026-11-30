@@ -248,8 +248,8 @@
     .aw-logo-tile {
         width: 64px; height: 64px; margin: 0 auto 20px; border-radius: 20px;
         display: flex; align-items: center; justify-content: center; color: #fff;
-        background: linear-gradient(150deg, #4E3380 0%, var(--aw-brand) 45%, var(--aw-brand-3) 100%);
-        box-shadow: 0 12px 28px rgba(91, 63, 140, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        background: linear-gradient(150deg, var(--aw-accent-deep) 0%, var(--aw-accent) 45%, var(--aw-accent-3) 100%);
+        box-shadow: 0 12px 28px rgba(var(--aw-accent-rgb), 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.22);
         font-size: 34px;
     }
     .aw-made-by {
@@ -259,7 +259,7 @@
     }
     .aw-made-by a { display: inline-flex; align-items: center; text-decoration: none; }
     .aw-wordmark { width: 76px; height: 13px; display: block; fill: currentColor; color: #8E869B; transition: color .2s ease; }
-    .aw-made-by a:hover .aw-wordmark { color: var(--aw-brand); }
+    .aw-made-by a:hover .aw-wordmark { color: var(--aw-accent-deep); }
 
     /* --- login card shell --- */
     .aw-login-head { margin-bottom: 26px; text-align: center; }
@@ -306,7 +306,7 @@
         position: fixed !important; top: 18px !important; right: 18px !important; z-index: 1000 !important;
         align-items: center !important; gap: 8px !important;
         padding: 7px 14px 7px 8px !important; border-radius: 999px !important;
-        background: rgba(255, 255, 255, 0.82) !important; color: var(--aw-brand) !important;
+        background: rgba(255, 255, 255, 0.82) !important; color: var(--aw-accent-deep) !important;
         border: 1px solid var(--aw-line) !important; box-shadow: var(--aw-shadow-sm) !important;
         -webkit-backdrop-filter: saturate(160%) blur(14px); backdrop-filter: saturate(160%) blur(14px);
         font-family: var(--aw-font-display) !important; font-weight: 700 !important; font-size: 14px !important;
@@ -315,7 +315,7 @@
     .aw-home:hover { transform: translateY(-1px); box-shadow: var(--aw-shadow-md) !important; }
     .aw-home .aw-home-mark {
         width: 26px; height: 26px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center;
-        color: #fff; font-size: 15px; background: linear-gradient(150deg, #4E3380, var(--aw-brand) 45%, var(--aw-brand-3));
+        color: #fff; font-size: 15px; background: linear-gradient(150deg, var(--aw-accent-deep), var(--aw-accent) 45%, var(--aw-accent-3));
     }
 
     @media (prefers-reduced-motion: reduce) {
