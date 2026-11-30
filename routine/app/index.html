@@ -396,7 +396,7 @@
         <p class="auth-sub">أدخلي رقم الجوال المسجّل في طلبك للدخول إلى منصتك الخاصة</p>
         <div style="text-align: right; margin-bottom: 4px;">
             <label class="auth-field-label">📱 رقم الجوال</label>
-            <input type="tel" id="userPhone" class="auth-input" placeholder="05XXXXXXXX" maxlength="10" autocomplete="tel">
+            <input type="tel" id="userPhone" class="auth-input" placeholder="05XXXXXXXX" maxlength="20" autocomplete="tel">
         </div>
         <button onclick="handleLogin()" id="verify-btn" class="auth-btn">تسجيل الدخول</button>
         <p id="error-msg"></p>
@@ -641,6 +641,13 @@
         return 'AW-FP-' + Math.abs(h).toString(36).toUpperCase();
     }
 
+    // يحوّل الأرقام العربية (٠-٩) والفارسية (۰-۹) إلى 0-9 عشان ينقبل الرقم المكتوب بكيبورد عربي
+    function toAsciiDigits(s) {
+        return String(s || '')
+            .replace(/[\u0660-\u0669]/g, function (d) { return d.charCodeAt(0) - 0x0660; })
+            .replace(/[\u06F0-\u06F9]/g, function (d) { return d.charCodeAt(0) - 0x06F0; });
+    }
+
     function getOrCreateDeviceId() {
         try {
             let id = localStorage.getItem('awalem_device_id');
@@ -654,7 +661,9 @@
     async function handleLogin() {
         const btn = document.getElementById("verify-btn");
         const errorMsg = document.getElementById("error-msg");
-        let phoneInput = document.getElementById("userPhone").value.trim();
+        let phoneInput = toAsciiDigits(document.getElementById("userPhone").value).replace(/\D/g, '');
+        if (phoneInput.startsWith('00966')) phoneInput = phoneInput.substring(5);
+        if (phoneInput.startsWith('966')) phoneInput = phoneInput.substring(3);
 
         errorMsg.style.display = "none";
         btn.innerText = "⏳ جاري التحقق...";
