@@ -379,36 +379,347 @@
             .tracker-table td { font-size: 8pt; }
         }
     </style>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+    <style id="aw-refine">
+/* ===== Awalem refined layer — shared (screen only; print untouched) ===== */
+@media screen {
+    :root {
+        --aw-brand: #5B3F8C;
+        --aw-brand-2: #6A4C9C;
+        --aw-brand-3: #8A68C8;
+        --aw-ink: #211B2E;
+        --aw-ink-2: #4A4458;
+        --aw-muted: #7A7287;
+        --aw-faint: #A69FB2;
+        --aw-line: rgba(33, 27, 46, 0.08);
+        --aw-line-2: rgba(33, 27, 46, 0.14);
+        --aw-font-display: 'Tajawal', 'IBM Plex Sans Arabic', sans-serif;
+        --aw-font: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif;
+        --aw-shadow-sm: 0 1px 2px rgba(33, 27, 46, 0.04), 0 6px 18px rgba(33, 27, 46, 0.045);
+        --aw-shadow-md: 0 1px 2px rgba(33, 27, 46, 0.05), 0 14px 36px rgba(33, 27, 46, 0.08);
+        --aw-shadow-lg: 0 2px 6px rgba(33, 27, 46, 0.05), 0 28px 70px rgba(var(--aw-accent-rgb), 0.18);
+        --aw-ring: 0 0 0 4px rgba(var(--aw-accent-rgb), 0.14);
+    }
+
+    html { -webkit-text-size-adjust: 100%; }
+    body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+    ::selection { background: rgba(var(--aw-accent-rgb), 0.18); }
+
+    /* --- brand marks --- */
+    .aw-icon { width: 1em; height: 1em; display: block; fill: currentColor; }
+    .aw-logo-tile {
+        width: 64px; height: 64px; margin: 0 auto 20px; border-radius: 20px;
+        display: flex; align-items: center; justify-content: center; color: #fff;
+        background: linear-gradient(150deg, #4E3380 0%, var(--aw-brand) 45%, var(--aw-brand-3) 100%);
+        box-shadow: 0 12px 28px rgba(91, 63, 140, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        font-size: 34px;
+    }
+    .aw-made-by {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        font-family: var(--aw-font); font-size: 12.5px; font-weight: 500; color: var(--aw-faint);
+        letter-spacing: 0;
+    }
+    .aw-made-by a { display: inline-flex; align-items: center; text-decoration: none; }
+    .aw-wordmark { width: 76px; height: 13px; display: block; fill: currentColor; color: #8E869B; transition: color .2s ease; }
+    .aw-made-by a:hover .aw-wordmark { color: var(--aw-brand); }
+
+    /* --- login card shell --- */
+    .aw-login-head { margin-bottom: 26px; text-align: center; }
+    .aw-login-title {
+        font-family: var(--aw-font-display); font-weight: 800; font-size: 1.75rem; line-height: 1.3;
+        color: var(--aw-accent-deep); margin: 0 0 8px; letter-spacing: 0;
+    }
+    .aw-login-title span { display: block; font-size: 1.02rem; font-weight: 700; color: var(--aw-muted); margin-top: 4px; }
+    .aw-login-sub { font-family: var(--aw-font); font-size: 0.95rem; line-height: 1.7; color: var(--aw-muted); margin: 0; font-weight: 400; }
+
+    /* shared look for the phone field */
+    .aw-phone-input {
+        width: 100%; height: 58px; border-radius: 16px !important;
+        border: 1.5px solid var(--aw-line-2) !important; background-color: #FBFAFD !important;
+        font-family: 'IBM Plex Sans Arabic', 'Poppins', sans-serif !important; font-size: 1.18rem !important;
+        font-weight: 600; color: var(--aw-ink) !important; letter-spacing: 0.08em !important;
+        direction: ltr; text-align: center !important; padding: 0 52px !important; margin-bottom: 18px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23A69FB2' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='6' y='2.5' width='12' height='19' rx='3'/%3E%3Cpath d='M10.5 18.5h3'/%3E%3C/svg%3E") !important;
+        background-repeat: no-repeat !important; background-position: right 18px center !important;
+        transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease !important;
+        box-shadow: none !important;
+    }
+    .aw-phone-input::placeholder { color: #BDB6C8; font-weight: 500; letter-spacing: 0.12em; }
+    .aw-phone-input:hover { border-color: rgba(var(--aw-accent-rgb), 0.35) !important; }
+    .aw-phone-input:focus { border-color: var(--aw-accent) !important; background-color: #fff !important; box-shadow: var(--aw-ring) !important; outline: none; }
+
+    .aw-field-label {
+        display: block; text-align: right; font-family: var(--aw-font); font-size: 0.86rem !important;
+        font-weight: 600 !important; color: var(--aw-ink-2) !important; margin-bottom: 9px;
+    }
+
+    /* nicer line breaks for short Arabic headings and intros */
+    .hero h1, .hero-banner h1, .auth-title, .auth-card h2, .aw-login-title, .popup-title,
+    .aw-login-sub, .auth-sub, .auth-card p, .hero-sub, .hero-banner p, .step-body, .popup-body { text-wrap: balance; }
+    .step-highlight { -webkit-box-decoration-break: clone; box-decoration-break: clone; line-height: 1.9; }
+
+    /* keyboard focus that is easy to see */
+    a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+        outline: 2px solid rgba(var(--aw-accent-rgb), 0.55); outline-offset: 2px;
+    }
+
+    /* floating "home" pill */
+    .aw-home {
+        position: fixed !important; top: 18px !important; right: 18px !important; z-index: 1000 !important;
+        align-items: center !important; gap: 8px !important;
+        padding: 7px 14px 7px 8px !important; border-radius: 999px !important;
+        background: rgba(255, 255, 255, 0.82) !important; color: var(--aw-brand) !important;
+        border: 1px solid var(--aw-line) !important; box-shadow: var(--aw-shadow-sm) !important;
+        -webkit-backdrop-filter: saturate(160%) blur(14px); backdrop-filter: saturate(160%) blur(14px);
+        font-family: var(--aw-font-display) !important; font-weight: 700 !important; font-size: 14px !important;
+        text-decoration: none !important; transition: transform .2s ease, box-shadow .2s ease !important;
+    }
+    .aw-home:hover { transform: translateY(-1px); box-shadow: var(--aw-shadow-md) !important; }
+    .aw-home .aw-home-mark {
+        width: 26px; height: 26px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center;
+        color: #fff; font-size: 15px; background: linear-gradient(150deg, #4E3380, var(--aw-brand) 45%, var(--aw-brand-3));
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+    }
+}
+
+/* the floating "home" pill is marked no-print everywhere; some copies' print CSS forgot to hide it */
+@media print {
+    .aw-home { display: none !important; }
+}
+
+/* ===== Awalem refined layer — الروتين الذكي ===== */
+@media screen {
+    :root {
+        --aw-accent: #6A4C9C;
+        --aw-accent-deep: #5B3F8C;
+        --aw-accent-3: #8A68C8;
+        --aw-accent-rgb: 106, 76, 156;
+        --aw-accent-soft: #F1EBFA;
+        --aw-accent-tint: #F9F7FD;
+    }
+
+    body {
+        background: radial-gradient(1100px 520px at 50% -200px, rgba(138, 104, 200, 0.16), transparent 70%), #F6F4FA;
+        color: var(--aw-ink);
+    }
+
+    /* ---------- AUTH ---------- */
+    #auth-screen {
+        background:
+            radial-gradient(900px 560px at 100% 0%, rgba(138, 104, 200, 0.20), transparent 60%),
+            radial-gradient(800px 520px at 0% 100%, rgba(91, 63, 140, 0.12), transparent 60%),
+            #F5F2FA;
+    }
+    .auth-card {
+        background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none;
+        border: 1px solid var(--aw-line); border-radius: 28px;
+        padding: 40px 32px 30px; max-width: 420px; box-shadow: var(--aw-shadow-lg);
+    }
+    .auth-title { font-family: var(--aw-font-display); font-weight: 800; font-size: 1.75rem; line-height: 1.3; color: var(--aw-accent-deep); margin-bottom: 8px; }
+    .auth-sub { font-size: 0.95rem; color: var(--aw-muted); line-height: 1.7; margin-bottom: 26px; }
+    .auth-btn {
+        height: 54px; padding: 0 20px; border-radius: 16px;
+        background: linear-gradient(135deg, #4A2F7A 0%, var(--aw-accent-deep) 35%, var(--aw-accent) 70%, var(--aw-accent-3) 100%);
+        font-family: var(--aw-font); font-weight: 700; font-size: 1.04rem;
+        box-shadow: 0 12px 26px rgba(var(--aw-accent-rgb), 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease;
+    }
+    .auth-btn:hover { transform: translateY(-1px); box-shadow: 0 16px 32px rgba(var(--aw-accent-rgb), 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.18); }
+    .auth-btn:active { transform: translateY(0); }
+    #error-msg { border-radius: 12px; padding: 11px 14px; font-size: 13px; color: #B3261E; background: rgba(192, 57, 43, 0.06); border: 1px solid rgba(192, 57, 43, 0.16); }
+    .auth-footer { margin-top: 22px; }
+
+    /* ---------- LAYOUT ---------- */
+    .page-wrap { padding: 36px 20px 64px; }
+
+    /* ---------- HERO ---------- */
+    .hero {
+        background:
+            radial-gradient(560px 280px at 88% -10%, rgba(255, 255, 255, 0.20), transparent 70%),
+            radial-gradient(460px 260px at 0% 115%, rgba(196, 168, 255, 0.30), transparent 70%),
+            linear-gradient(150deg, #432A70 0%, #5B3F8C 42%, #7E5BB8 100%);
+        border-radius: 30px; padding: 56px 44px 48px; margin-bottom: 22px; text-align: center;
+        box-shadow: 0 26px 60px rgba(75, 49, 122, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    }
+    .hero::before { display: none; }
+    .hero-badge {
+        background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.24);
+        font-family: var(--aw-font); font-weight: 600; font-size: 12.5px; padding: 6px 14px;
+        margin-bottom: 20px; -webkit-backdrop-filter: none; backdrop-filter: none;
+    }
+    .hero h1 { font-family: var(--aw-font-display); font-weight: 800; font-size: 2.45rem; line-height: 1.32; letter-spacing: 0; margin-bottom: 14px; }
+    .hero-sub { font-size: 1.04rem; color: rgba(255, 255, 255, 0.80); line-height: 1.85; max-width: 560px; }
+    .hero-stats { gap: 10px; margin-top: 30px; }
+    .hero-stat {
+        background: rgba(255, 255, 255, 0.10); border: 1px solid rgba(255, 255, 255, 0.16);
+        font-size: 13.5px; font-weight: 500; padding: 8px 16px; -webkit-backdrop-filter: none; backdrop-filter: none;
+    }
+    .hero-stat:hover { transform: none; background: rgba(255, 255, 255, 0.16); }
+    .hero-stat span { font-size: 16px; }
+
+    /* ---------- CARDS ---------- */
+    .card, .guide-card {
+        background: #fff; border: 1px solid var(--aw-line); border-radius: 26px;
+        box-shadow: var(--aw-shadow-sm); padding: 30px; margin-bottom: 18px;
+    }
+    .card:hover { transform: none; box-shadow: var(--aw-shadow-md); }
+    .card-title {
+        font-family: var(--aw-font-display); font-weight: 800; font-size: 1.2rem; color: var(--aw-ink);
+        gap: 12px; padding-bottom: 18px; margin-bottom: 22px; border-bottom: 1px solid var(--aw-line);
+    }
+    .card-title .icon-wrap {
+        width: 40px; height: 40px; border-radius: 13px; font-size: 19px;
+        background: var(--aw-accent-soft); box-shadow: inset 0 0 0 1px rgba(var(--aw-accent-rgb), 0.10);
+    }
+
+    /* ---------- GUIDE ---------- */
+    .guide-steps { gap: 14px; margin-top: 0; }
+    .guide-step {
+        background: var(--aw-accent-tint); border: 1px solid rgba(var(--aw-accent-rgb), 0.10);
+        border-radius: 20px; padding: 22px 18px;
+    }
+    .guide-step:hover { transform: translateY(-2px); border-color: rgba(var(--aw-accent-rgb), 0.28); box-shadow: 0 10px 24px rgba(var(--aw-accent-rgb), 0.10); }
+    .step-num {
+        background: linear-gradient(150deg, var(--aw-accent-deep), var(--aw-accent-3));
+        font-family: var(--aw-font-display); font-weight: 800; box-shadow: 0 6px 14px rgba(var(--aw-accent-rgb), 0.25);
+    }
+    .step-title { font-family: var(--aw-font-display); font-weight: 800; font-size: 15.5px; color: var(--aw-ink); }
+    .step-body { font-size: 13px; color: var(--aw-muted); line-height: 1.7; }
+    .step-highlight { color: var(--aw-accent-deep); background: rgba(var(--aw-accent-rgb), 0.10); padding: 1px 7px; border-radius: 6px; }
+
+    /* ---------- FORM ---------- */
+    .field-label { font-weight: 600; font-size: 13px; color: var(--aw-ink-2); margin-bottom: 8px; }
+    .field-input, .field-select {
+        min-height: 50px; padding: 13px 16px; border-radius: 14px; border: 1.5px solid var(--aw-line-2);
+        background-color: #FCFBFE; font-size: 15px; color: var(--aw-ink);
+        transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+    }
+    .field-select { font-weight: 500; background-position: left 16px center; }
+    .field-input:hover, .field-select:hover { border-color: rgba(var(--aw-accent-rgb), 0.32); }
+    .field-input:focus, .field-select:focus { border-color: var(--aw-accent); background-color: #fff; box-shadow: var(--aw-ring); }
+    textarea.field-input { line-height: 1.7; }
+    .fields-row { gap: 16px; }
+    .cb-example { background: var(--aw-accent-tint); border: 1px dashed rgba(var(--aw-accent-rgb), 0.22); border-radius: 12px; color: var(--aw-ink-2); }
+    .hours-panel { background: var(--aw-accent-tint); border: 1px dashed rgba(var(--aw-accent-rgb), 0.22); border-radius: 16px; }
+
+    /* ---------- TASK ROWS ---------- */
+    .item-row {
+        background: #fff; border: 1px solid var(--aw-line); border-radius: 14px;
+        padding: 13px 16px; margin-bottom: 8px;
+        transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
+    }
+    .item-row:hover { border-color: rgba(var(--aw-accent-rgb), 0.28); background: #fff; box-shadow: 0 4px 14px rgba(33, 27, 46, 0.04); }
+    .item-row:has(input[type="checkbox"]:checked) { background: var(--aw-accent-tint); border-color: rgba(var(--aw-accent-rgb), 0.30); }
+    .editable-ar { font-weight: 500; font-size: 14.5px; line-height: 1.7; color: var(--aw-ink); }
+    .custom-input { color: var(--aw-accent-deep); }
+
+    .freq-pill {
+        border: 1px solid var(--aw-line-2); background: #fff; color: var(--aw-muted);
+        font-weight: 600; font-size: 0.8rem; min-height: 34px; padding: 6px 14px;
+    }
+    .freq-pill:hover { border-color: rgba(var(--aw-accent-rgb), 0.40); color: var(--aw-accent-deep); }
+    .freq-pill.active { background: linear-gradient(135deg, var(--aw-accent-deep), var(--aw-accent)); color: #fff; border-color: transparent; box-shadow: 0 4px 12px rgba(var(--aw-accent-rgb), 0.25); }
+    .day-chip { border: 1px solid var(--aw-line-2); background: #fff; color: var(--aw-muted); font-weight: 600; border-radius: 10px; }
+    .day-chip:hover { border-color: rgba(var(--aw-accent-rgb), 0.40); color: var(--aw-accent-deep); }
+    .day-chip.selected { background: var(--aw-accent-deep); border-color: var(--aw-accent-deep); color: #fff; }
+
+    /* ---------- BUTTONS ---------- */
+    .btn-add {
+        border: 1.5px dashed rgba(var(--aw-accent-rgb), 0.30); color: var(--aw-accent-deep);
+        border-radius: 14px; font-weight: 600; font-size: 14px; padding: 13px; margin-top: 10px;
+    }
+    .btn-add:hover { background: var(--aw-accent-tint); border-color: rgba(var(--aw-accent-rgb), 0.55); }
+    .btn-primary {
+        background: linear-gradient(135deg, #4A2F7A 0%, var(--aw-accent-deep) 35%, var(--aw-accent) 70%, var(--aw-accent-3) 100%);
+        border-radius: 18px; padding: 19px 32px; font-family: var(--aw-font); font-weight: 700;
+        font-size: 1.15rem; letter-spacing: 0;
+        box-shadow: 0 16px 34px rgba(var(--aw-accent-rgb), 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+    .btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 20px 40px rgba(var(--aw-accent-rgb), 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.18); }
+    .generate-note { color: var(--aw-muted); font-size: 12.5px; margin-top: 14px; }
+
+    /* ---------- RESULT (screen chrome only) ---------- */
+    .result-header {
+        background: linear-gradient(135deg, #2E8F66, #3DAB7A 60%, #52C08D); border-radius: 24px;
+        box-shadow: 0 16px 36px rgba(46, 143, 102, 0.22);
+    }
+    .result-header-text h3 { font-family: var(--aw-font-display); font-weight: 800; }
+    .print-btn-wrap { border: 1px solid var(--aw-line); border-radius: 26px; box-shadow: var(--aw-shadow-sm); }
+    .btn-print {
+        border-radius: 14px; font-family: var(--aw-font); font-weight: 700; padding: 15px 34px;
+        background: var(--aw-ink); box-shadow: 0 10px 24px rgba(33, 27, 46, 0.18);
+    }
+
+    /* ---------- WELCOME POPUP ---------- */
+    #welcomePopup { background: rgba(28, 20, 44, 0.45); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+    .popup-inner { border-radius: 30px; border: 1px solid var(--aw-line); padding: 40px 34px 34px; box-shadow: 0 30px 80px rgba(28, 20, 44, 0.25); }
+    .popup-title { font-family: var(--aw-font-display); font-weight: 800; font-size: 1.5rem; color: var(--aw-ink); margin-bottom: 12px; }
+    .popup-body { color: var(--aw-muted); font-size: 0.98rem; line-height: 1.85; margin-bottom: 24px; }
+    .popup-body b { color: var(--aw-accent-deep); }
+    .popup-features { gap: 8px; margin-bottom: 26px; }
+    .popup-feat { background: var(--aw-accent-tint); border: 1px solid rgba(var(--aw-accent-rgb), 0.10); border-radius: 14px; font-weight: 600; color: var(--aw-ink-2); padding: 12px 10px; }
+
+    /* ---------- FOOTER / FLOATING ---------- */
+    .page-footer { padding: 30px 0 10px; }
+    .wa-btn { box-shadow: 0 10px 24px rgba(37, 211, 102, 0.32); }
+
+    /* ---------- MOBILE ---------- */
+    @media (max-width: 720px) {
+        .page-wrap { padding: 18px 14px 44px; }
+        .hero { padding: 34px 20px 30px; border-radius: 24px; }
+        .hero h1 { font-size: 1.62rem; line-height: 1.45; }
+        .hero-sub { font-size: 0.95rem; line-height: 1.8; }
+        .hero-stats { gap: 8px; margin-top: 22px; }
+        .hero-stat { font-size: 12px; padding: 6px 12px; }
+        .card, .guide-card { padding: 22px 18px; border-radius: 22px; }
+        .card-title { font-size: 1.08rem; padding-bottom: 14px; margin-bottom: 18px; }
+        .guide-steps { gap: 10px; }
+        .guide-step {
+            display: grid; grid-template-columns: 34px 1fr; column-gap: 14px; row-gap: 2px;
+            text-align: right; align-items: start; padding: 16px;
+        }
+        .guide-step .step-num { grid-row: span 2; margin: 2px 0 0; }
+        .guide-step:hover { transform: none; }
+        .auth-card { padding: 32px 22px 26px; border-radius: 26px; }
+        .btn-primary { padding: 17px 20px; font-size: 1.05rem; }
+        .popup-inner { padding: 32px 22px 26px; }
+    }
+}
+    </style>
 </head>
 <body>
+<svg class="aw-sprite" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><symbol id="aw-i" viewBox="0 0 32 32"><path d="M28,25.16h-5.36l-1.08-2.71h-.98s-10.13,0-10.13,0h0s-1.08,2.71-1.08,2.71h-5.36l1.08-2.71,6.23-15.61h4.04c.07.45.12.85.15,1.22h0c.04.57.04,1.05,0,1.49-.01.13-.03.25-.05.37h0c-.02.1-.04.2-.06.3h0c-.03.14-.07.28-.11.42-.28.95-.76,1.85-1.33,3.25l-1.95,4.69h0s-.07.17-.07.17h0,0s8.14,0,8.14,0l-2.02-4.86c-.71-1.75-1.29-2.71-1.5-3.98h0c-.14-.81-.12-1.74.09-3.09h4.03l6.23,15.62,1.08,2.71Z"/></symbol><symbol id="aw-wm" viewBox="6.2 425.4 1011.6 173.2"><path d="M209.14,586.27h-43.54l-8.79-22.01h-7.97l-.02-.05h-82.33l-.02.05-8.77,21.96H14.17l8.79-22.01,50.63-126.81h32.8c.59,3.65.99,6.93,1.22,9.92h0c.36,4.61.32,8.53-.06,12.08-.11,1.04-.24,2.04-.41,3.02h0c-.14.85-.3,1.66-.48,2.47h0c-.25,1.16-.55,2.29-.88,3.41-2.26,7.75-6.18,15.02-10.84,26.43l-15.81,38.08h0s-.58,1.4-.58,1.4h.07l-.02.05h66.16l-16.39-39.48c-5.79-14.22-10.46-22.01-12.19-32.3h0c-1.1-6.58-1-14.16.76-25.08h32.78l50.64,126.86,8.79,22.01Z"/><path d="M226.8,586.15l.03.12h51.59c1.22,0,2.17-.03,2.93-.12h-54.55Z"/><path d="M385.36,483.42c-9,9.33-14.9,22.43-16.87,37.66-3.11-.82-7.37-1.96-9.5-1.96-8.84,0-12.94,7.04-12.77,17.52.16,16.05,10.81,37.01,10.81,44.22,0,2.78-.82,5.4-5.74,5.4h-30.62c-12.94,0-35.21-26.53-33.25-60.59h-4.59c-7.69,27.02,1.31,39.3,1.31,57.65,0,.51-.02.95-.12,1.31-.24.87-.9,1.32-2.68,1.52h-54.66l-8.63-21.62-32.8-82.17h45.03l.03.08,27.13,67.96h5.08c-9.5-30.95-3.11-68.13,36.03-67.96l19.49,67.96h5.07c-10.81-27.84-8.02-69.93,35.22-69.93,11.46,0,27.02,2.95,27.02,2.95Z"/><path d="M457.42,482.44v37.34c0,20.8-8.85,32.92-19.49,32.92-9.99,0-16.71-9.5-16.71-24.89,0-9.33,4.26-18.83,11.14-18.83,5.08,0,7.21,5.73,7.21,9.82,0,1.63-.16,3.27-.82,4.75,5.74-.98,11.47-6.23,11.47-18.18,0-13.26-9.66-25.87-29.15-25.87-24.73,0-41.92,22.27-41.92,52.9,0,25.22,10.97,54.21,44.87,54.21,31.45,0,44.38-31.61,44.38-45.69h4.75c0,23.58-15.72,33.08-15.72,39.8,0,2.62.49,3.93,5.73,3.93h36.52v-102.2h-42.25Z"/><path d="M519.33,437.4v147.24h42.25v-147.24h-42.25Z"/><path d="M656.41,545.98c-3.27,6.23-10.81,10.81-19.33,10.81-11.14,0-20.96-5.57-20.96-20.14h71.08c1.97-33.74-21.29-57.16-55.35-57.16s-57.81,27.35-57.81,54.7c0,30.3,24.56,52.41,59.94,52.41,24.56,0,44.71-10.32,53.39-27.35l-30.95-13.27ZM634.79,510.61c12.61,0,18.01,9,18.01,15.4h-36.19c0-6.39,4.75-15.4,18.18-15.4Z"/><path d="M780.55,545.98c-3.12,6.23-10.81,10.81-19.33,10.81-11.14,0-20.96-5.57-20.96-20.14h71.08c1.96-33.74-21.13-57.16-55.36-57.16s-57.81,27.35-57.81,54.7c0,30.3,24.57,52.41,59.94,52.41,24.56,0,44.87-10.32,53.39-27.35l-30.95-13.27ZM758.93,510.61c12.78,0,18.02,9,18.02,15.4h-36.03c0-6.39,4.58-15.4,18.01-15.4Z"/><path d="M971.51,479.49c-29.81,0-43.07,28.17-43.07,45.85h-4.59c0-19,8.19-21.29,8.19-27.68,0-5.57-8.52-18.18-29.81-18.18-29.97,0-44.06,30.13-44.06,45.85h-4.75c0-22.93,15.72-33.41,15.72-39.96,0-1.48-.33-2.95-5.24-2.95h-37.01v102.2h42.25v-45.7c0-18.18,5.73-25.39,15.72-25.39,8.68,0,13.43,6.71,13.43,21.13v49.96h42.25v-47.66c0-18.18,5.41-23.42,12.94-23.42,8.35,0,14.08,6.71,14.08,21.13v49.96h42.25v-54.54c0-26.53-7.7-50.61-38.32-50.61Z"/></symbol></svg>
 
 <!-- WhatsApp Button -->
 <a href="https://wa.me/966553388257" target="_blank" class="wa-btn no-print"><svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
 
 <!-- Home Button -->
-<a href="/awalem/" class="home-btn no-print">🏠 عوالم</a>
+<a href="/awalem/" class="home-btn aw-home no-print"><span class="aw-home-mark"><svg class="aw-icon" width="15" height="15" aria-hidden="true"><use href="#aw-i"/></svg></span>عوالم</a>
 
 <!-- ========== AUTH SCREEN ========== -->
 <div id="auth-screen" class="no-print">
     <div class="auth-card">
-        <div class="auth-logo">🌸</div>
+        <div class="auth-logo aw-logo-tile"><svg class="aw-icon" width="34" height="34" aria-hidden="true"><use href="#aw-i"/></svg></div>
         <h2 class="auth-title">الروتين الذكي</h2>
         <p class="auth-sub">أدخلي رقم الجوال المسجّل في طلبك للدخول إلى منصتك الخاصة</p>
         <div style="text-align: right; margin-bottom: 4px;">
-            <label class="auth-field-label">📱 رقم الجوال</label>
-            <input type="tel" id="userPhone" class="auth-input" placeholder="05XXXXXXXX" maxlength="20" autocomplete="tel">
+            <label class="auth-field-label aw-field-label" for="userPhone">رقم الجوال</label>
+            <input type="tel" id="userPhone" class="auth-input aw-phone-input" placeholder="05XXXXXXXX" maxlength="20" autocomplete="tel">
         </div>
         <button onclick="handleLogin()" id="verify-btn" class="auth-btn">تسجيل الدخول</button>
         <p id="error-msg"></p>
         <div style="margin:18px auto 4px;max-width:360px;display:flex;align-items:center;gap:13px;background:linear-gradient(135deg,#FFFDF6,#FDF6E3);border:1px solid rgba(170,119,28,.22);border-radius:16px;padding:13px 15px;box-shadow:0 6px 18px rgba(120,90,20,.08);text-align:right;"><div style="width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#FDF3D7,#F6E0A8);display:flex;align-items:center;justify-content:center;flex:0 0 auto;color:#B38728;box-shadow:0 4px 12px rgba(170,119,28,.18);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V5l8-3z"/><path d="M9 12l2 2 4-4"/></svg></div><div style="min-width:0;"><div style="font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:900;font-size:1.7rem;line-height:1;background:linear-gradient(135deg,#BF953F 0%,#FCF6BA 45%,#B38728 55%,#FBF5B7 75%,#AA771C 100%);-webkit-background-clip:text;background-clip:text;color:transparent;display:flex;align-items:baseline;gap:6px;">14<span style="font-family:'IBM Plex Sans Arabic',sans-serif;font-size:.82rem;font-weight:600;color:#8a6a1a;-webkit-text-fill-color:#8a6a1a;">يومًا</span></div><div style="font-size:.88rem;font-weight:700;margin-top:4px;color:#2b2418;">ضمان ذهبي</div><div style="font-size:.72rem;color:#6b5d44;margin-top:2px;line-height:1.5;">جرّبي المنتج — نسترد كامل المبلغ إن لم ترَي فائدة.</div></div></div>
     </div>
-    <div class="auth-footer">صُنع بعناية من قِبَل <strong>عوالم Awalem</strong></div>
+    <div class="auth-footer"><span class="aw-made-by">صُنع بعناية من قِبَل <svg class="aw-wordmark" width="76" height="13" role="img" aria-label="عوالم Awalem"><use href="#aw-wm"/></svg></span></div>
 </div>
 
 <!-- ========== WELCOME POPUP ========== -->
 <div id="welcomePopup" onclick="this.style.display='none'">
     <div class="popup-inner" onclick="event.stopPropagation()">
-        <span class="popup-emoji">🌸</span>
+        <div class="aw-logo-tile"><svg class="aw-icon" width="34" height="34" aria-hidden="true"><use href="#aw-i"/></svg></div>
         <h2 class="popup-title">أهلاً بكِ في الروتين الذكي</h2>
         <p class="popup-body">أداة ذكية لتنظيم مهام منزلكِ وتوضيح التوقعات لمساعدتكِ بشكل واضح ومحترم.</p>
         <div class="popup-features">
@@ -616,7 +927,7 @@
 </div>
 
 <!-- Footer -->
-<div class="page-footer no-print">صُنع بعناية من قِبَل <a href="/awalem/">عوالم Awalem</a></div>
+<div class="page-footer no-print"><span class="aw-made-by">صُنع بعناية من قِبَل <a href="/awalem/"><svg class="aw-wordmark" width="76" height="13" role="img" aria-label="عوالم Awalem"><use href="#aw-wm"/></svg></a></span></div>
 
 <!-- ========== AUTH SCRIPT ========== -->
 <script>

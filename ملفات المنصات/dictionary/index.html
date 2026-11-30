@@ -196,10 +196,271 @@
             .native-pron, .eng-pron { color: #1d1d1f !important; }
         }
     </style>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+    <style id="aw-refine">
+/* ===== Awalem refined layer — shared (screen only; print untouched) ===== */
+@media screen {
+    :root {
+        --aw-brand: #5B3F8C;
+        --aw-brand-2: #6A4C9C;
+        --aw-brand-3: #8A68C8;
+        --aw-ink: #211B2E;
+        --aw-ink-2: #4A4458;
+        --aw-muted: #7A7287;
+        --aw-faint: #A69FB2;
+        --aw-line: rgba(33, 27, 46, 0.08);
+        --aw-line-2: rgba(33, 27, 46, 0.14);
+        --aw-font-display: 'Tajawal', 'IBM Plex Sans Arabic', sans-serif;
+        --aw-font: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif;
+        --aw-shadow-sm: 0 1px 2px rgba(33, 27, 46, 0.04), 0 6px 18px rgba(33, 27, 46, 0.045);
+        --aw-shadow-md: 0 1px 2px rgba(33, 27, 46, 0.05), 0 14px 36px rgba(33, 27, 46, 0.08);
+        --aw-shadow-lg: 0 2px 6px rgba(33, 27, 46, 0.05), 0 28px 70px rgba(var(--aw-accent-rgb), 0.18);
+        --aw-ring: 0 0 0 4px rgba(var(--aw-accent-rgb), 0.14);
+    }
+
+    html { -webkit-text-size-adjust: 100%; }
+    body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+    ::selection { background: rgba(var(--aw-accent-rgb), 0.18); }
+
+    /* --- brand marks --- */
+    .aw-icon { width: 1em; height: 1em; display: block; fill: currentColor; }
+    .aw-logo-tile {
+        width: 64px; height: 64px; margin: 0 auto 20px; border-radius: 20px;
+        display: flex; align-items: center; justify-content: center; color: #fff;
+        background: linear-gradient(150deg, #4E3380 0%, var(--aw-brand) 45%, var(--aw-brand-3) 100%);
+        box-shadow: 0 12px 28px rgba(91, 63, 140, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        font-size: 34px;
+    }
+    .aw-made-by {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        font-family: var(--aw-font); font-size: 12.5px; font-weight: 500; color: var(--aw-faint);
+        letter-spacing: 0;
+    }
+    .aw-made-by a { display: inline-flex; align-items: center; text-decoration: none; }
+    .aw-wordmark { width: 76px; height: 13px; display: block; fill: currentColor; color: #8E869B; transition: color .2s ease; }
+    .aw-made-by a:hover .aw-wordmark { color: var(--aw-brand); }
+
+    /* --- login card shell --- */
+    .aw-login-head { margin-bottom: 26px; text-align: center; }
+    .aw-login-title {
+        font-family: var(--aw-font-display); font-weight: 800; font-size: 1.75rem; line-height: 1.3;
+        color: var(--aw-accent-deep); margin: 0 0 8px; letter-spacing: 0;
+    }
+    .aw-login-title span { display: block; font-size: 1.02rem; font-weight: 700; color: var(--aw-muted); margin-top: 4px; }
+    .aw-login-sub { font-family: var(--aw-font); font-size: 0.95rem; line-height: 1.7; color: var(--aw-muted); margin: 0; font-weight: 400; }
+
+    /* shared look for the phone field */
+    .aw-phone-input {
+        width: 100%; height: 58px; border-radius: 16px !important;
+        border: 1.5px solid var(--aw-line-2) !important; background-color: #FBFAFD !important;
+        font-family: 'IBM Plex Sans Arabic', 'Poppins', sans-serif !important; font-size: 1.18rem !important;
+        font-weight: 600; color: var(--aw-ink) !important; letter-spacing: 0.08em !important;
+        direction: ltr; text-align: center !important; padding: 0 52px !important; margin-bottom: 18px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23A69FB2' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='6' y='2.5' width='12' height='19' rx='3'/%3E%3Cpath d='M10.5 18.5h3'/%3E%3C/svg%3E") !important;
+        background-repeat: no-repeat !important; background-position: right 18px center !important;
+        transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease !important;
+        box-shadow: none !important;
+    }
+    .aw-phone-input::placeholder { color: #BDB6C8; font-weight: 500; letter-spacing: 0.12em; }
+    .aw-phone-input:hover { border-color: rgba(var(--aw-accent-rgb), 0.35) !important; }
+    .aw-phone-input:focus { border-color: var(--aw-accent) !important; background-color: #fff !important; box-shadow: var(--aw-ring) !important; outline: none; }
+
+    .aw-field-label {
+        display: block; text-align: right; font-family: var(--aw-font); font-size: 0.86rem !important;
+        font-weight: 600 !important; color: var(--aw-ink-2) !important; margin-bottom: 9px;
+    }
+
+    /* nicer line breaks for short Arabic headings and intros */
+    .hero h1, .hero-banner h1, .auth-title, .auth-card h2, .aw-login-title, .popup-title,
+    .aw-login-sub, .auth-sub, .auth-card p, .hero-sub, .hero-banner p, .step-body, .popup-body { text-wrap: balance; }
+    .step-highlight { -webkit-box-decoration-break: clone; box-decoration-break: clone; line-height: 1.9; }
+
+    /* keyboard focus that is easy to see */
+    a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+        outline: 2px solid rgba(var(--aw-accent-rgb), 0.55); outline-offset: 2px;
+    }
+
+    /* floating "home" pill */
+    .aw-home {
+        position: fixed !important; top: 18px !important; right: 18px !important; z-index: 1000 !important;
+        align-items: center !important; gap: 8px !important;
+        padding: 7px 14px 7px 8px !important; border-radius: 999px !important;
+        background: rgba(255, 255, 255, 0.82) !important; color: var(--aw-brand) !important;
+        border: 1px solid var(--aw-line) !important; box-shadow: var(--aw-shadow-sm) !important;
+        -webkit-backdrop-filter: saturate(160%) blur(14px); backdrop-filter: saturate(160%) blur(14px);
+        font-family: var(--aw-font-display) !important; font-weight: 700 !important; font-size: 14px !important;
+        text-decoration: none !important; transition: transform .2s ease, box-shadow .2s ease !important;
+    }
+    .aw-home:hover { transform: translateY(-1px); box-shadow: var(--aw-shadow-md) !important; }
+    .aw-home .aw-home-mark {
+        width: 26px; height: 26px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center;
+        color: #fff; font-size: 15px; background: linear-gradient(150deg, #4E3380, var(--aw-brand) 45%, var(--aw-brand-3));
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+    }
+}
+
+/* the floating "home" pill is marked no-print everywhere; some copies' print CSS forgot to hide it */
+@media print {
+    .aw-home { display: none !important; }
+}
+
+/* ===== Awalem refined layer — القواميس ===== */
+@media screen {
+    :root {
+        --aw-accent: #A55166;
+        --aw-accent-deep: #8A3A50;
+        --aw-accent-3: #C97A8E;
+        --aw-accent-rgb: 165, 81, 102;
+        --aw-accent-soft: #F8E7ED;
+        --aw-accent-tint: #FCF6F8;
+    }
+
+    body {
+        background: radial-gradient(1000px 480px at 50% -180px, rgba(201, 122, 142, 0.16), transparent 70%), #FAF7F8;
+        color: var(--aw-ink); padding: 26px 14px;
+    }
+    .bento-container { gap: 16px; }
+    .bento-card {
+        background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none;
+        border: 1px solid var(--aw-line); border-radius: 26px; padding: 28px 26px;
+        box-shadow: var(--aw-shadow-sm);
+    }
+
+    /* ---------- LOGIN ---------- */
+    #loginView { margin-top: 8vh; max-width: 430px; padding: 40px 32px 30px; border-radius: 28px; box-shadow: var(--aw-shadow-lg); }
+    .input-group { gap: 0; margin-bottom: 0; }
+    #loginBtn {
+        height: 54px; padding: 0 20px; border-radius: 16px; font-size: 1.06rem;
+        box-shadow: 0 12px 26px rgba(var(--aw-accent-rgb), 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+    .msg-box { border-radius: 12px; font-weight: 600; font-size: 0.88rem; padding: 11px 14px; }
+    .msg-box.error { background: rgba(192, 57, 43, 0.06); color: #B3261E; border: 1px solid rgba(192, 57, 43, 0.16); }
+    .msg-box.success { background: rgba(46, 143, 102, 0.08); color: #1E7A53; border: 1px solid rgba(46, 143, 102, 0.18); }
+    .loader { border: 3px solid rgba(255, 255, 255, 0.35); border-top-color: #fff; }
+
+    /* ---------- HERO ---------- */
+    .hero-banner {
+        background:
+            radial-gradient(540px 260px at 90% -20%, rgba(255, 255, 255, 0.22), transparent 70%),
+            radial-gradient(440px 240px at 0% 120%, rgba(240, 180, 200, 0.30), transparent 70%),
+            linear-gradient(150deg, #6E2A40 0%, #8E3E55 42%, #B25E76 100%);
+        border: none; padding: 46px 30px 42px; border-radius: 30px;
+        box-shadow: 0 24px 60px rgba(110, 42, 64, 0.20), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    }
+    .hero-banner h1 { font-family: var(--aw-font-display); font-weight: 800; font-size: 2rem; line-height: 1.4; margin-bottom: 14px; }
+    .hero-banner p { font-size: 1rem; color: rgba(255, 255, 255, 0.84); line-height: 1.9; max-width: 620px; margin: 0 auto; font-weight: 400; }
+    .badge {
+        background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.26); color: #fff;
+        font-weight: 600; font-size: 0.8rem; padding: 6px 14px; box-shadow: none; margin-bottom: 16px;
+    }
+
+    /* ---------- GUIDE ---------- */
+    .intro-section { gap: 16px; }
+    .intro-section h2 { font-family: var(--aw-font-display); font-weight: 800; font-size: 1.2rem; color: var(--aw-ink); margin-bottom: 0; }
+    .guide-steps { gap: 12px; margin-top: 0; }
+    .guide-step { background: var(--aw-accent-tint); border: 1px solid rgba(var(--aw-accent-rgb), 0.10); border-radius: 20px; padding: 20px 16px; }
+    .guide-step:hover { transform: translateY(-2px); border-color: rgba(var(--aw-accent-rgb), 0.28); box-shadow: 0 10px 24px rgba(var(--aw-accent-rgb), 0.10); }
+    .step-num { background: linear-gradient(150deg, var(--aw-accent-deep), var(--aw-accent-3)); font-family: var(--aw-font-display); box-shadow: 0 6px 14px rgba(var(--aw-accent-rgb), 0.25); }
+    .step-title { font-family: var(--aw-font-display); font-weight: 800; font-size: 15px; color: var(--aw-ink); }
+    .step-body { color: var(--aw-muted); font-size: 12.5px; line-height: 1.7; }
+    .step-highlight { color: var(--aw-accent-deep); }
+    .scientific-tip {
+        background: var(--aw-accent-tint); border: 1px solid rgba(var(--aw-accent-rgb), 0.10);
+        border-right: 3px solid var(--aw-accent); border-radius: 14px; color: var(--aw-ink-2);
+        padding: 16px 18px; font-size: 0.92rem; line-height: 1.85; margin-top: 0;
+    }
+
+    /* ---------- CONTROLS ---------- */
+    select {
+        min-height: 50px; padding: 12px 16px; border-radius: 14px; border: 1.5px solid var(--aw-line-2);
+        color: var(--aw-ink); font-weight: 600; background-color: #fff;
+        transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    select:hover { border-color: rgba(var(--aw-accent-rgb), 0.32); }
+    select:focus { border-color: var(--aw-accent); box-shadow: var(--aw-ring); }
+    button {
+        min-height: 48px; border-radius: 14px; border: none;
+        background: linear-gradient(135deg, var(--aw-accent-deep) 0%, var(--aw-accent) 60%, var(--aw-accent-3) 100%);
+        font-family: var(--aw-font); font-weight: 700; font-size: 1rem;
+        box-shadow: 0 10px 22px rgba(var(--aw-accent-rgb), 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+        transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease;
+    }
+    button:hover { transform: translateY(-1px); box-shadow: 0 14px 28px rgba(var(--aw-accent-rgb), 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.16); }
+    button:active { transform: translateY(0) scale(0.99); }
+    button:disabled { opacity: 0.8; cursor: default; transform: none; }
+    .btn-select-all {
+        min-height: 0; width: auto; padding: 7px 14px; border-radius: 10px; box-shadow: none;
+        background: var(--aw-accent-soft); color: var(--aw-accent-deep);
+        font-family: var(--aw-font); font-weight: 600; font-size: 0.82rem;
+    }
+    .btn-select-all:hover { transform: none; box-shadow: none; background: #F3DAE3; }
+    .print-fab {
+        min-height: 0; border-radius: 50%;
+        background: linear-gradient(150deg, var(--aw-accent-deep), var(--aw-accent-3));
+        box-shadow: 0 12px 26px rgba(var(--aw-accent-rgb), 0.35);
+    }
+
+    /* ---------- WORD BANK ---------- */
+    .word-bank-section h3 { font-family: var(--aw-font-display); font-weight: 800; font-size: 1.2rem; color: var(--aw-ink); margin-bottom: 18px; }
+    .category-group { margin-bottom: 22px; }
+    .category-group h4 {
+        font-family: var(--aw-font-display); font-weight: 700; font-size: 0.98rem; color: var(--aw-accent-deep);
+        border-bottom: 1px solid var(--aw-line); padding-bottom: 8px; margin-bottom: 12px;
+    }
+    .tags-container { gap: 8px; }
+    .word-tag {
+        background: #fff; border: 1px solid var(--aw-line-2); color: var(--aw-ink-2);
+        padding: 7px 15px; border-radius: 999px; font-size: 0.9rem; font-weight: 500;
+        transition: background-color .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease;
+    }
+    .word-tag:hover { border-color: rgba(var(--aw-accent-rgb), 0.45); color: var(--aw-accent-deep); }
+    .word-tag.active {
+        background: var(--aw-accent-soft); border-color: rgba(var(--aw-accent-rgb), 0.50); color: var(--aw-accent-deep);
+        font-weight: 700; box-shadow: 0 3px 10px rgba(var(--aw-accent-rgb), 0.12); transform: none;
+    }
+    .word-tag.active::before { content: "✓"; margin-left: 6px; font-weight: 800; }
+
+    /* ---------- TABLE (on screen) ---------- */
+    th { color: var(--aw-accent-deep); border-bottom: 2px solid rgba(var(--aw-accent-rgb), 0.35); }
+    td { border-bottom: 1px solid var(--aw-line); color: var(--aw-ink); }
+    .category-row td { background-color: var(--aw-accent-tint) !important; color: var(--aw-accent-deep) !important; font-weight: 700; }
+    .native-pron { color: var(--aw-accent-deep); }
+    .empty-state { color: var(--aw-muted); }
+
+    /* ---------- FOOTER ---------- */
+    .footer { color: var(--aw-faint); font-weight: 500; font-size: 0.85rem; padding-top: 34px; }
+
+    /* ---------- MOBILE ---------- */
+    @media (max-width: 600px) {
+        body { padding: 14px 12px; }
+        .bento-card { padding: 22px 18px; border-radius: 22px; }
+        #loginView { margin-top: 5vh; padding: 32px 22px 26px; border-radius: 26px; }
+        .hero-banner { padding: 34px 20px 30px; border-radius: 24px; }
+        .hero-banner h1 { font-size: 1.55rem; }
+        .hero-banner p { font-size: 0.94rem; line-height: 1.85; }
+        .guide-steps { grid-template-columns: 1fr; gap: 10px; }
+        .guide-step {
+            display: grid; grid-template-columns: 34px 1fr; column-gap: 14px; row-gap: 2px;
+            text-align: right; align-items: start; padding: 14px 16px;
+        }
+        .guide-step .step-num { grid-row: span 2; margin: 2px 0 0; }
+        .guide-step:hover { transform: none; }
+        .word-bank-section h3 { font-size: 1.1rem; }
+        .actions-area { flex-direction: column; align-items: stretch; }
+        .actions-area select, .actions-area .btn-print { flex: none; width: 100%; min-width: 0; }
+        body:has(.aw-home) { padding-top: 66px; }
+        .aw-home { top: 12px !important; right: 12px !important; }
+    }
+}
+    </style>
 </head>
 <body>
+<svg class="aw-sprite" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><symbol id="aw-i" viewBox="0 0 32 32"><path d="M28,25.16h-5.36l-1.08-2.71h-.98s-10.13,0-10.13,0h0s-1.08,2.71-1.08,2.71h-5.36l1.08-2.71,6.23-15.61h4.04c.07.45.12.85.15,1.22h0c.04.57.04,1.05,0,1.49-.01.13-.03.25-.05.37h0c-.02.1-.04.2-.06.3h0c-.03.14-.07.28-.11.42-.28.95-.76,1.85-1.33,3.25l-1.95,4.69h0s-.07.17-.07.17h0,0s8.14,0,8.14,0l-2.02-4.86c-.71-1.75-1.29-2.71-1.5-3.98h0c-.14-.81-.12-1.74.09-3.09h4.03l6.23,15.62,1.08,2.71Z"/></symbol><symbol id="aw-wm" viewBox="6.2 425.4 1011.6 173.2"><path d="M209.14,586.27h-43.54l-8.79-22.01h-7.97l-.02-.05h-82.33l-.02.05-8.77,21.96H14.17l8.79-22.01,50.63-126.81h32.8c.59,3.65.99,6.93,1.22,9.92h0c.36,4.61.32,8.53-.06,12.08-.11,1.04-.24,2.04-.41,3.02h0c-.14.85-.3,1.66-.48,2.47h0c-.25,1.16-.55,2.29-.88,3.41-2.26,7.75-6.18,15.02-10.84,26.43l-15.81,38.08h0s-.58,1.4-.58,1.4h.07l-.02.05h66.16l-16.39-39.48c-5.79-14.22-10.46-22.01-12.19-32.3h0c-1.1-6.58-1-14.16.76-25.08h32.78l50.64,126.86,8.79,22.01Z"/><path d="M226.8,586.15l.03.12h51.59c1.22,0,2.17-.03,2.93-.12h-54.55Z"/><path d="M385.36,483.42c-9,9.33-14.9,22.43-16.87,37.66-3.11-.82-7.37-1.96-9.5-1.96-8.84,0-12.94,7.04-12.77,17.52.16,16.05,10.81,37.01,10.81,44.22,0,2.78-.82,5.4-5.74,5.4h-30.62c-12.94,0-35.21-26.53-33.25-60.59h-4.59c-7.69,27.02,1.31,39.3,1.31,57.65,0,.51-.02.95-.12,1.31-.24.87-.9,1.32-2.68,1.52h-54.66l-8.63-21.62-32.8-82.17h45.03l.03.08,27.13,67.96h5.08c-9.5-30.95-3.11-68.13,36.03-67.96l19.49,67.96h5.07c-10.81-27.84-8.02-69.93,35.22-69.93,11.46,0,27.02,2.95,27.02,2.95Z"/><path d="M457.42,482.44v37.34c0,20.8-8.85,32.92-19.49,32.92-9.99,0-16.71-9.5-16.71-24.89,0-9.33,4.26-18.83,11.14-18.83,5.08,0,7.21,5.73,7.21,9.82,0,1.63-.16,3.27-.82,4.75,5.74-.98,11.47-6.23,11.47-18.18,0-13.26-9.66-25.87-29.15-25.87-24.73,0-41.92,22.27-41.92,52.9,0,25.22,10.97,54.21,44.87,54.21,31.45,0,44.38-31.61,44.38-45.69h4.75c0,23.58-15.72,33.08-15.72,39.8,0,2.62.49,3.93,5.73,3.93h36.52v-102.2h-42.25Z"/><path d="M519.33,437.4v147.24h42.25v-147.24h-42.25Z"/><path d="M656.41,545.98c-3.27,6.23-10.81,10.81-19.33,10.81-11.14,0-20.96-5.57-20.96-20.14h71.08c1.97-33.74-21.29-57.16-55.35-57.16s-57.81,27.35-57.81,54.7c0,30.3,24.56,52.41,59.94,52.41,24.56,0,44.71-10.32,53.39-27.35l-30.95-13.27ZM634.79,510.61c12.61,0,18.01,9,18.01,15.4h-36.19c0-6.39,4.75-15.4,18.18-15.4Z"/><path d="M780.55,545.98c-3.12,6.23-10.81,10.81-19.33,10.81-11.14,0-20.96-5.57-20.96-20.14h71.08c1.96-33.74-21.13-57.16-55.36-57.16s-57.81,27.35-57.81,54.7c0,30.3,24.57,52.41,59.94,52.41,24.56,0,44.87-10.32,53.39-27.35l-30.95-13.27ZM758.93,510.61c12.78,0,18.02,9,18.02,15.4h-36.03c0-6.39,4.58-15.4,18.01-15.4Z"/><path d="M971.51,479.49c-29.81,0-43.07,28.17-43.07,45.85h-4.59c0-19,8.19-21.29,8.19-27.68,0-5.57-8.52-18.18-29.81-18.18-29.97,0-44.06,30.13-44.06,45.85h-4.75c0-22.93,15.72-33.41,15.72-39.96,0-1.48-.33-2.95-5.24-2.95h-37.01v102.2h42.25v-45.7c0-18.18,5.73-25.39,15.72-25.39,8.68,0,13.43,6.71,13.43,21.13v49.96h42.25v-47.66c0-18.18,5.41-23.42,12.94-23.42,8.35,0,14.08,6.71,14.08,21.13v49.96h42.25v-54.54c0-26.53-7.7-50.61-38.32-50.61Z"/></symbol></svg>
 
-    <a href="/awalem/" class="awalem-home-btn no-print" style="position:fixed;top:20px;right:20px;background:linear-gradient(135deg,#E2B4C1,#A55166);color:white;padding:10px 22px;border-radius:28px;font-weight:800;font-size:0.9rem;text-decoration:none;z-index:1000;box-shadow:0 8px 20px rgba(165,81,102,0.3);transition:0.3s;display:flex;align-items:center;gap:8px;"><img src="awalem-logo.png" alt="عوالم" style="width:22px;height:22px;border-radius:7px;object-fit:cover;"> عوالم</a>
+    <a href="/awalem/" class="awalem-home-btn aw-home no-print" style="position:fixed;top:20px;right:20px;background:linear-gradient(135deg,#E2B4C1,#A55166);color:white;padding:10px 22px;border-radius:28px;font-weight:800;font-size:0.9rem;text-decoration:none;z-index:1000;box-shadow:0 8px 20px rgba(165,81,102,0.3);transition:0.3s;display:flex;align-items:center;gap:8px;"><span class="aw-home-mark"><svg class="aw-icon" width="15" height="15" aria-hidden="true"><use href="#aw-i"/></svg></span>عوالم</a>
 
     <script>
         window.onerror = function(msg, url, line) {
@@ -214,13 +475,14 @@
     <div class="bento-container" id="appContainer">
         
         <div id="loginView" class="bento-card">
-            <div style="margin-bottom: 30px;">
-                <h1 style="color: var(--ruby-petals); font-size: 1.8rem; margin-bottom: 10px;">القاموس الذكي للعاملات<br><span style="font-size: 1.3rem; opacity: 0.85;">(كلمات عامة)</span></h1>
-                <p style="color: var(--ruby-petals); opacity: 0.8;">الرجاء إدخال رقم جوالك للوصول إلى منصتك.</p>
+            <div class="aw-login-head">
+                <div class="aw-logo-tile"><svg class="aw-icon" width="34" height="34" aria-hidden="true"><use href="#aw-i"/></svg></div>
+                <h1 class="aw-login-title">القاموس الذكي للعاملات<span>(كلمات عامة)</span></h1>
+                <p class="aw-login-sub">الرجاء إدخال رقم جوالك للوصول إلى منصتك.</p>
             </div>
             <div class="input-group">
-                <label>رقم الجوال</label>
-                <input type="tel" id="phone" placeholder="05XXXXXXXX" autocomplete="tel">
+                <label class="aw-field-label" for="phone">رقم الجوال</label>
+                <input type="tel" id="phone" class="aw-phone-input" placeholder="05XXXXXXXX" autocomplete="tel">
             </div>
             <button onclick="handleLogin()" id="loginBtn">
                 <span id="btnText">دخول المنصة</span>
@@ -296,7 +558,7 @@
             </div>
         </div>
 
-        <div class="footer" style="color:#86868b;">صنع من قبل <img src="logo-footer.svg" alt="عوالم" style="height:15px;width:auto;vertical-align:middle;margin-right:3px;"></div>
+        <div class="footer"><span class="aw-made-by">صُنع بعناية من قِبَل <svg class="aw-wordmark" width="76" height="13" role="img" aria-label="عوالم Awalem"><use href="#aw-wm"/></svg></span></div>
 
         <button class="print-fab" id="printFab" onclick="printTable()">🖨️</button>
     </div>
